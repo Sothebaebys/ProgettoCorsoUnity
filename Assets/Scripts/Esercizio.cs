@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Esercizio : MonoBehaviour
 {
+    [SerializeField] private List<GameObject> _listaPrefab = new List<GameObject>();
     [SerializeField] private Vector3 _direzione = new Vector3();
     //[SerializeField] private Vector3 _spawnPos;
     [SerializeField] private GameObject _prefab;
@@ -50,7 +52,12 @@ public class Esercizio : MonoBehaviour
 
             Renderer objRenderer = obj.GetComponent<Renderer>();
             objRenderer.material.color = Random.ColorHSV();
+            _listaPrefab.Add(obj);
         }
+        // if (Input.GetKeyDown(KeyCode.P))
+        // {
+        //     var ultimo = _listaPrefab.Last();
+        // }
 
     }
 
